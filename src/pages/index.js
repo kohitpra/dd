@@ -111,63 +111,63 @@ const Index = () => {
       results: 0.02,
       moneySpent: 331.9,
       roas1: null,
-      endDate: "$0.00",
+      endDate: "₹0.00",
       shoppingValue: 0.0,
     },
     {
       results: 19.73,
       moneySpent: 5623.63,
       roas1: 3.12,
-      endDate: "$17534.52",
+      endDate: "₹17534.52",
       shoppingValue: 17534.52,
     },
     {
       results: 23.62,
       moneySpent: 6234.45,
       roas1: 2.26,
-      endDate: "$14067.25",
+      endDate: "₹14067.25",
       shoppingValue: 14067.25,
     },
     {
       results: 70.21,
       moneySpent: 6367.21,
       roas1: 3.03,
-      endDate: "$19305.36",
+      endDate: "₹19305.36",
       shoppingValue: 19305.36,
     },
     {
       results: 14.92,
       moneySpent: 117267.32,
       roas1: 3.41,
-      endDate: "$399300.60",
+      endDate: "₹399300.60",
       shoppingValue: 399300.6,
     },
     {
       results: 26.47,
       moneySpent: 846.98,
       roas1: 2.1,
-      endDate: "$1777.48",
+      endDate: "₹1777.48",
       shoppingValue: 1777.48,
     },
     {
       results: 29.67,
       moneySpent: 667.09,
       roas1: 4.58,
-      endDate: "$3055.78",
+      endDate: "₹3055.78",
       shoppingValue: 3055.78,
     },
     {
       results: 29.01,
       moneySpent: 754.24,
       roas1: 2.2,
-      endDate: "$1657.68",
+      endDate: "₹1657.68",
       shoppingValue: 1657.68,
     },
     {
       results: 29.54,
       moneySpent: 21298.49,
       roas1: 1.82,
-      endDate: "$38860.85",
+      endDate: "₹38860.85",
       shoppingValue: 38860.85,
     },
   ];
@@ -176,7 +176,7 @@ const Index = () => {
   const [columns, setColumns] = useState([
     { label: "Amount spent", key: "moneySpent" },
     { label: "Purchase ROAS (return on ad spend)", key: "roas1" },
-    { label: "Purchases conversion value", key: "endDate", currencySymbol: "$" },
+    { label: "Purchases conversion value", key: "endDate", currencySymbol: "₹" },
     { label: "Results", key: "results" },
     { label: "Cost per result", key: "shoppingValue" },
   ]);
@@ -253,7 +253,7 @@ const Index = () => {
     // If this is the endDate column (Purchases conversion value), ensure it has the correct currency symbol
     if (columnKey === "endDate") {
       const column = columns.find(col => col.key === "endDate");
-      const currencySymbol = column?.currencySymbol || "$";
+      const currencySymbol = column?.currencySymbol || "₹";
       
       // If the value doesn't already have a currency symbol and it's not empty, add it
       if (value && !/[^\d.]/.test(value)) {
@@ -286,7 +286,7 @@ const Index = () => {
       const key = column.key;
       let total = 0;
       let hasCurrency = false;
-      let currencySymbol = column.currencySymbol || "$"; // Default currency symbol
+      let currencySymbol = column.currencySymbol || "₹"; // Default currency symbol
       
       for (const row of tableData) {
         const value = row[key];
@@ -463,7 +463,7 @@ const Index = () => {
         if (data.columns) {
           const updatedColumns = data.columns.map(column => {
             if (column.key === "endDate" && !column.hasOwnProperty("currencySymbol")) {
-              return { ...column, currencySymbol: "$" };
+              return { ...column, currencySymbol: "₹" };
             }
             return column;
           });
@@ -483,7 +483,7 @@ const Index = () => {
   const autoFillCalculatedColumns = () => {
     // Find the currency symbol for the endDate column
     const endDateColumn = columns.find(col => col.key === "endDate");
-    const currencySymbol = endDateColumn?.currencySymbol || "$";
+    const currencySymbol = endDateColumn?.currencySymbol || "₹";
     
     const updatedData = tableData.map((row) => {
       const parseNumber = (value) => {
@@ -503,7 +503,7 @@ const Index = () => {
         results > 0
           ? `$${(amountSpent / results).toFixed(2)}`
           : amountSpent > 0
-          ? "$0.00"
+          ? "₹0.00"
           : "";
 
       const roas =
@@ -889,7 +889,7 @@ const Index = () => {
                             const dollarPrefix = totals[
                               `hasDollar-${column.key}`
                             ]
-                              ? totals[`currencySymbol-${column.key}`] || "$"
+                              ? totals[`currencySymbol-${column.key}`] || "₹"
                               : "";
 
                             return `${
